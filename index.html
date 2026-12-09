@@ -2054,5 +2054,75 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 <!-- FIN TEMA NAVIDAD (JS) -->
+
+<!-- QTOP: medición de audiencia opcional con Metricool -->
+<style>
+  #qtop-analytics-preferences { position:fixed; z-index:1050; bottom:18px; left:18px; width:min(440px,calc(100% - 36px)); box-sizing:border-box; padding:16px; background:#161616; border:1px solid #b8973e; border-radius:10px; color:#f4efe4; box-shadow:0 6px 24px rgba(0,0,0,.4); font:14px/1.5 Inter,Arial,sans-serif; }
+  #qtop-analytics-preferences[hidden] {display:none!important;}
+  #qtop-analytics-preferences h2 {font:600 16px/1.4 Inter,Arial,sans-serif;color:inherit;margin:0 0 8px;}
+  #qtop-analytics-preferences p {margin:0 0 12px;color:inherit;font-size:13px;}
+  #qtop-analytics-preferences a {color:#e2c77f;text-decoration:underline;}
+  #qtop-analytics-preferences .qtop-analytics-actions {display:flex;gap:8px;flex-wrap:wrap;}
+  #qtop-analytics-preferences button {flex:1;min-width:110px;padding:10px;border:1px solid #e2c77f;border-radius:5px;background:#28241b;color:#f4efe4;font:600 13px Inter,Arial,sans-serif;cursor:pointer;}
+  #qtop-analytics-preferences button:focus-visible {outline:2px solid #fff;outline-offset:3px;}
+  @media(max-width:768px){#qtop-analytics-preferences {bottom:90px;left:12px;width:calc(100% - 24px);}}
+</style>
+<section id="qtop-analytics-preferences" hidden role="region" aria-labelledby="qtop-analytics-title">
+  <h2 id="qtop-analytics-title">Preferencias de analítica</h2>
+  <p>QTOP utiliza Metricool, de forma opcional, para medir visitas y mejorar la web. Según Metricool, su medidor no instala cookies y utiliza la dirección IP durante la conexión para generar estadísticas agregadas. Guardamos tu elección en este navegador durante 6 meses. Puedes cambiarla en «Cookies» al pie de página. <a href="https://help.metricool.com/es/uso-de-cookies-en-metricool-v5dg7" target="_blank" rel="noopener noreferrer">Más información sobre Metricool</a>.</p>
+  <div class="qtop-analytics-actions">
+    <button id="qtop-analytics-reject" type="button">Rechazar</button>
+    <button id="qtop-analytics-accept" type="button">Aceptar</button>
+  </div>
+</section>
+<script>
+(function(){
+  'use strict';
+  var key='qtop_analytics_consent_v1', ttl=180*24*60*60*1000;
+  var panel=document.getElementById('qtop-analytics-preferences');
+  var accept=document.getElementById('qtop-analytics-accept');
+  var reject=document.getElementById('qtop-analytics-reject');
+  // No medir URL con parámetros para evitar transmitir identificadores de pago.
+  var cleanUrl=!window.location.search;
+  var started=false, allowed=false;
+  function read(){
+    try {
+      var v=JSON.parse(localStorage.getItem(key));
+      return v && (v.choice==='yes'||v.choice==='no') && v.until>Date.now() ? v.choice : null;
+    } catch(e){return null;}
+  }
+  function loadTracker(){
+    if(!allowed || !cleanUrl || started) return;
+    started=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://tracker.metricool.com/resources/be.js';
+    s.onload=function(){
+      if(allowed && window.beTracker && typeof window.beTracker.t==='function'){
+        window.beTracker.t({hash:'8f3ce3f9edcf6139abe980d0fb5da4de'});
+      }
+    };
+    document.head.appendChild(s);
+  }
+  function choose(choice){
+    allowed=choice==='yes';
+    var stored=false;
+    try{localStorage.setItem(key,JSON.stringify({choice:choice,until:Date.now()+ttl}));stored=true;}catch(e){}
+    panel.hidden=true;
+    if(allowed) loadTracker();
+    else if(started && stored) window.location.reload();
+  }
+  accept.addEventListener('click',function(){choose('yes');});
+  reject.addEventListener('click',function(){choose('no');});
+  document.querySelectorAll('a[href="#cookies"]').forEach(function(link){
+    link.addEventListener('click',function(e){e.preventDefault();panel.hidden=false;reject.focus();});
+  });
+  var choice=read();
+  allowed=choice==='yes';
+  if(allowed) loadTracker();
+  else if(!choice) panel.hidden=false;
+})();
+</script>
+<!-- FIN QTOP: Metricool -->
 </body>
 </html>
