@@ -704,12 +704,13 @@
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
     radial-gradient(ellipse 55% 60% at 96% 0%, rgba(125,31,51,.42), transparent 70%),
-    radial-gradient(ellipse 50% 55% at 0% 100%, rgba(26,68,48,.55), transparent 72%);
+    radial-gradient(ellipse 50% 55% at 0% 100%, rgba(26,68,48,.55), transparent 72%),
+    radial-gradient(ellipse 38% 45% at 82% 30%, rgba(74,46,112,.26), transparent 72%);
 }
-.hero-eyebrow::after { content: '—  Edición Navidad  ✦'; color: var(--nav-champan); opacity: .9; }
+.hero-eyebrow::after { content: '—  Navidad · Reyes Magos  ✦'; color: var(--nav-champan); opacity: .9; }
 @media (max-width: 720px) {
   .hero-eyebrow { flex-wrap: wrap; row-gap: .45rem; }
-  .hero-eyebrow::after { content: 'Edición Navidad  ✦'; flex-basis: 100%; margin-left: calc(28px + .75rem); }
+  .hero-eyebrow::after { content: 'Navidad · Reyes Magos  ✦'; flex-basis: 100%; margin-left: calc(28px + .75rem); }
 }
 .hero-titulo em {
   background: linear-gradient(100deg, #f6ebc8 0%, #e2c77f 50%, #b8973e 100%);
@@ -724,6 +725,13 @@
 .nav-bola:nth-child(3) { animation-duration: 4.6s; animation-delay: -3s; }
 @keyframes nav-balanceo { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @media (max-width: 900px) { .nav-bolas { right: 4%; gap: 1.1rem; transform: scale(.62); transform-origin: top right; } }
+
+/* Estrella de Oriente: línea fina dorada, minimalista */
+.nav-estrella { position: absolute; top: 68px; right: 9%; z-index: 3; pointer-events: none; transform-origin: top center; animation: nav-balanceo 7s ease-in-out infinite alternate; filter: drop-shadow(0 0 14px rgba(226,199,127,.35)); }
+.nav-estrella-txt { position: absolute; top: 330px; right: 5%; z-index: 3; pointer-events: none; text-align: center; width: 150px; font-family: var(--font-titulo); color: var(--nav-champan); font-size: .62rem; letter-spacing: .34em; text-transform: uppercase; opacity: .8; line-height: 1.9; }
+.nav-estrella-txt b { display: block; font-weight: 400; color: var(--dorado3); }
+@media (max-width: 900px) { .nav-estrella { right: 4%; transform: scale(.6); transform-origin: top right; } .nav-estrella-txt { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-estrella { animation: none; } }
 
 /* Nieve fina */
 #nav-nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 800; }
@@ -742,7 +750,7 @@
   background: linear-gradient(90deg, transparent, var(--dorado) 30%, var(--dorado) 70%, transparent);
 }
 .linea-dorada::after {
-  content: '❄'; position: absolute; left: 50%; top: 50%;
+  content: '✦'; position: absolute; left: 50%; top: 50%;
   transform: translate(-50%, -52%);
   background: var(--negro); padding: 0 .55rem;
   color: var(--dorado3); font-size: .85rem; line-height: 1;
@@ -771,10 +779,10 @@
 /* Pie: felicitación con ramas */
 #footer { border-top: 1px solid rgba(226,199,127,.35); background-image: linear-gradient(180deg, rgba(16,41,28,.55), transparent 60%); }
 #footer::before {
-  content: '✦   FELICES FIESTAS   ✦';
+  content: '✦   FELICES FIESTAS · FELIZ DÍA DE REYES   ✦';
   display: block; text-align: center;
   font-family: var(--font-titulo); color: var(--nav-champan);
-  font-size: 1.05rem; letter-spacing: .42em; text-transform: uppercase;
+  font-size: 1.05rem; letter-spacing: .3em; padding: 0 1rem; text-transform: uppercase;
   margin-bottom: 2.5rem; opacity: .9;
 }
 @media (prefers-reduced-motion: reduce) { #nav-nieve { display: none; } .nav-bola, #cabecera::after { animation: none; } }
@@ -843,7 +851,7 @@
 <!-- STRIP -->
 <div class="strip-dorado" aria-hidden="true">
   <div class="strip-inner">
-    <span>Cheesecake artesanal</span><span>Cinnamon Roll clásico</span><span>Cookies doble chocolate</span><span>Tarta Sacher</span><span>Recogida en tienda</span><span>Coslada, Madrid</span><span>Cheesecake artesanal</span><span>Cinnamon Roll clásico</span><span>Cookies doble chocolate</span><span>Tarta Sacher</span><span>Recogida en tienda</span><span>Coslada, Madrid</span>
+    <span>Cheesecake artesanal</span><span>Cinnamon Roll clásico</span><span>Cookies doble chocolate</span><span>Tarta Sacher</span><span>Recogida en tienda</span><span>Coslada, Madrid</span><span>Noche de Reyes · 5 de enero</span><span>Cheesecake artesanal</span><span>Cinnamon Roll clásico</span><span>Cookies doble chocolate</span><span>Tarta Sacher</span><span>Recogida en tienda</span><span>Coslada, Madrid</span><span>Noche de Reyes · 5 de enero</span>
   </div>
 </div>
 
@@ -2029,10 +2037,11 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     var hero=document.getElementById('hero');
     if(hero){
-      var d=document.createElement('div'); d.className='nav-bolas'; d.setAttribute('aria-hidden','true');
-      function bola(l,c1,c2,r){return '<svg width="'+(r*2+4)+'" height="'+(l+r*2+16)+'" viewBox="0 0 '+(r*2+4)+' '+(l+r*2+16)+'"><defs><radialGradient id="g'+c1.slice(1)+l+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></radialGradient></defs><line x1="'+(r+2)+'" y1="0" x2="'+(r+2)+'" y2="'+l+'" stroke="#b8973e" stroke-width="1"/><rect x="'+(r-4)+'" y="'+l+'" width="12" height="9" rx="2" fill="#b8973e"/><circle cx="'+(r+2)+'" cy="'+(l+9+r)+'" r="'+r+'" fill="url(#g'+c1.slice(1)+l+')"/></svg>';}
-      d.innerHTML=bola(70,'#e2c77f','#8a6d22',20)+bola(130,'#8e2339','#3c0a15',26)+bola(40,'#efe0b6','#a58f55',16);
+      var d=document.createElement('div'); d.className='nav-estrella'; d.setAttribute('aria-hidden','true');
+      d.innerHTML='<svg width="120" height="250" viewBox="0 0 120 250" fill="none"><defs><linearGradient id="nvCola" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c77f" stop-opacity=".7"/><stop offset="1" stop-color="#e2c77f" stop-opacity="0"/></linearGradient></defs><line x1="60" y1="0" x2="60" y2="70" stroke="#b8973e" stroke-width="1"/><path d="M60 175 L60 245" stroke="url(#nvCola)" stroke-width="1"/><path d="M60 70 L65 105 L100 110 L65 115 L60 150 L55 115 L20 110 L55 105 Z" stroke="#e2c77f" stroke-width="1.1" stroke-linejoin="round"/><path d="M60 92 L63 107 L78 110 L63 113 L60 128 L57 113 L42 110 L57 107 Z" stroke="#b8973e" stroke-width=".7" stroke-linejoin="round" transform="rotate(45 60 110)"/><circle cx="60" cy="110" r="2.4" fill="#f3d98e"/></svg>';
       hero.appendChild(d);
+      var t=document.createElement('div'); t.className='nav-estrella-txt'; t.setAttribute('aria-hidden','true'); t.innerHTML='<b>Reyes Magos</b>5 · 6 enero';
+      hero.appendChild(t);
     }
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var c=document.createElement('canvas'); c.id='nav-nieve'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
